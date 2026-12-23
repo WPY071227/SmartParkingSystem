@@ -1,0 +1,6 @@
+[project]
+name = "parking-log"
+version = "1.0.0"
+description = "智慧停車系統的電腦端紀錄工具"
+requires-python = ">=3.10"
+dependencies = []

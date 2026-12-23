@@ -1,0 +1,4 @@
+{"status":"尚有空位","available":1,"warning":"安全","distance":25.0}
+{"status":"車輛移動中","available":0,"warning":"注意距離","distance":7.0}
+{"status":"已停車","available":0,"warning":"危險","distance":4.0}
+{"status":"測距失敗","available":"-","warning":"無有效資料","distance":null}
