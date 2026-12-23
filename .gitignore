@@ -1,0 +1,12 @@
+wifi_config.py
+.env
+.venv/
+__pycache__/
+*.py[cod]
+data/
+*.mp4
+*.zip
+slides/
+video/
+.DS_Store
+Thumbs.db
