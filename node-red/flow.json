@@ -1,0 +1,227 @@
+[
+    {
+        "id": "dc5408d53db16e2d",
+        "type": "tab",
+        "label": "流程3",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "2e58ed359aaf40b5",
+        "type": "mqtt in",
+        "z": "dc5408d53db16e2d",
+        "name": "智慧停車系統",
+        "topic": "parking_demo/7f4a92c8/#",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "49887b4b8bfa06c7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 370,
+        "y": 200,
+        "wires": [
+            [
+                "e3e4c9154fdb5ee3",
+                "caeeae844f9541e1"
+            ]
+        ]
+    },
+    {
+        "id": "e3e4c9154fdb5ee3",
+        "type": "function",
+        "z": "dc5408d53db16e2d",
+        "name": "function 1",
+        "func": "var data = msg.payload;\n\nvar msg1 = { payload: data.status };\nvar msg2 = { payload: data.available };\nvar msg3 = { payload: data.warning };\nvar msg4 = { payload: data.distance };\n\nreturn [msg1, msg2, msg3, msg4];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 200,
+        "wires": [
+            [
+                "9a4d6b24fbf29e47"
+            ],
+            [
+                "b67701d4f72e9146"
+            ],
+            [
+                "4b4d0e4d7ed9868e"
+            ],
+            [
+                "89c0761ec2e7c604"
+            ]
+        ]
+    },
+    {
+        "id": "9a4d6b24fbf29e47",
+        "type": "ui_text",
+        "z": "dc5408d53db16e2d",
+        "group": "4343b916c6e97b91",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "車位使用狀態",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 740,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "b67701d4f72e9146",
+        "type": "ui_text",
+        "z": "dc5408d53db16e2d",
+        "group": "4343b916c6e97b91",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "剩餘車位",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 720,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "4b4d0e4d7ed9868e",
+        "type": "ui_text",
+        "z": "dc5408d53db16e2d",
+        "group": "4343b916c6e97b91",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "倒車安全警示",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 740,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "89c0761ec2e7c604",
+        "type": "ui_gauge",
+        "z": "dc5408d53db16e2d",
+        "name": "",
+        "group": "4343b916c6e97b91",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "車輛與牆面距離",
+        "label": "cm",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "30",
+        "colors": [
+            "#ff0000",
+            "#ffff00",
+            "#00ff00"
+        ],
+        "seg1": "5",
+        "seg2": "10",
+        "diff": false,
+        "className": "",
+        "x": 740,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "caeeae844f9541e1",
+        "type": "debug",
+        "z": "dc5408d53db16e2d",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 560,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "49887b4b8bfa06c7",
+        "type": "mqtt-broker",
+        "name": "智慧停車系統",
+        "broker": "test.mosquitto.org",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "4343b916c6e97b91",
+        "type": "ui_group",
+        "name": "即時停車資訊",
+        "tab": "85aa26d220d10dd7",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "85aa26d220d10dd7",
+        "type": "ui_tab",
+        "name": "智慧停車系統",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "20f829759f16197a",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
